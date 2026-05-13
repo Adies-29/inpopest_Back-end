@@ -1,10 +1,13 @@
 import express  from "express";
-import { getEvents, saveEvents } from "../controllers/eventController";
+import { deleteEventById, getEvents, saveEvents, showEventById, updateEventById } from "../controllers/eventController";
 
 const router = express.Router();
 
 router.get("/", getEvents);
 router.post("/", saveEvents);
+router.post("/:id", showEventById);
+router.put("/:id", updateEventById);
+router.delete("/:id", deleteEventById)
 
 
 export default router;
